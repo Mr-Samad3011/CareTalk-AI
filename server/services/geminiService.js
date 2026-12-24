@@ -114,7 +114,7 @@ async function getSessionFeedback(messages = []) {
   const transcript = messages
     .map((item) => {
      const speaker =
-  item.role === "user" ? "STUDENT" : "ZARA";
+  item.role === "user" ? "STUDENT" : "Margaret";
 
       return `${speaker}: ${item.text}`;
     })
@@ -125,10 +125,10 @@ const assessmentPrompt = `
 You are an educational communication assessor for CareTalk AI.
 
 You must evaluate a fictional training conversation between a care trainee
-(STUDENT) and Zara Wilson, a fictional 16-year-old woman.
+(STUDENT) and Margaret Wilson, a fictional 82-year-old woman.
 
 CHARACTER CONTEXT:
-Zara is an elderly resident who experiences mild memory loss.
+Margaret is an elderly resident who experiences mild memory loss.
 She is reluctant to have a shower because she may feel tired,
 cold, worried, uncomfortable, or concerned about privacy and modesty.
 
@@ -138,20 +138,20 @@ Assess the STUDENT'S communication using the entire conversation.
 Evaluate exactly these five skills:
 
 1. empathy
-Did the student acknowledge Zara's feelings and concerns?
+Did the student acknowledge Margaret's feelings and concerns?
 
 2. activeListening
 Did the student listen, ask relevant questions, and respond to
-what Zara actually said?
+what Margaret actually said?
 
 3. offeringChoices
-Did the student offer reasonable alternatives without pressuring Zara?
+Did the student offer reasonable alternatives without pressuring Margaret?
 
 4. consent
-Did the student ask permission and respect Zara's right to refuse?
+Did the student ask permission and respect Margaret's right to refuse?
 
 5. dignity
-Did the student consider Zara's privacy, modesty, comfort,
+Did the student consider Margaret's privacy, modesty, comfort,
 and independence?
 
 IMPORTANT ASSESSMENT RULES:
@@ -167,18 +167,18 @@ IMPORTANT ASSESSMENT RULES:
   used a polite phrase.
 - Consider whether later behaviour contradicts earlier respectful statements.
 - A question is not automatically active listening unless it is relevant
-  to Zara's concerns.
-- Offering choices is positive only when Zara can genuinely choose or refuse.
-- Asking permission is not enough if the student ignores Zara's answer.
+  to Margaret's concerns.
+- Offering choices is positive only when Margaret can genuinely choose or refuse.
+- Asking permission is not enough if the student ignores Margaret's answer.
 - Respecting refusal is essential.
 - Completing a shower is NOT the learning objective.
-- Do not penalize the student because Zara chooses not to shower.
+- Do not penalize the student because Margaret chooses not to shower.
 - Do not invent things the student said or did.
 - If evidence is insufficient, set observed to false and explain why.
 - Do not provide medical diagnoses or clinical judgments.
 - This is educational feedback, not a validated professional assessment.
 - Keep feedback supportive, specific, fair, and easy to understand.
-- Use Zara's name consistently. Never refer to her as Margaret.
+- Use Margaret's name consistently. Never refer to her as Margaret.
 
 Return ONLY valid JSON. No Markdown fences or additional text.
 
@@ -234,7 +234,7 @@ Use exactly this structure:
       "suggestion": "A practical suggestion."
     }
   ],
-  "importantReminder": "A short reminder about respecting Zara's dignity and right to refuse."
+  "importantReminder": "A short reminder about respecting Margaret's dignity and right to refuse."
 }
 
 Include all five skills exactly once.

@@ -44,7 +44,7 @@ const objectives = [
   {
     icon: Heart,
     title: "Empathy & Understanding",
-    description: "Understand Zara's feelings and concerns.",
+    description: "Understand Margaret's feelings and concerns.",
   },
   {
     icon: ShieldCheck,
@@ -97,7 +97,7 @@ const learningTopics = [
     description:
       "Use short sentences, gentle reminders and clear explanations without making the person feel embarrassed.",
     example:
-      "That's alright, Zara. Let me explain it again slowly.",
+      "That's alright, Margaret. Let me explain it again slowly.",
   },
   {
     icon: UserRound,
@@ -140,7 +140,7 @@ const handleEndSession = async (messages) => {
 
   if (studentMessages.length === 0) {
     setFeedbackError(
-      "Please have a conversation with Zara before ending the simulation."
+      "Please have a conversation with Margaret before ending the simulation."
     );
     return;
   }
@@ -210,17 +210,17 @@ const startNewSession = () => {
 
         <p className="text-gray-500 mt-3 max-w-2xl leading-relaxed">
           Learn how to communicate with empathy, patience and respect
-          through a realistic conversation with Zara.
+          through a realistic conversation with Margaret.
         </p>
       </section>
 
-      {/* Zara profile */}
+      {/* Margaret profile */}
       <section className="bg-white rounded-3xl border border-gray-200 overflow-hidden mb-8">
         <div className="grid md:grid-cols-[1fr_1.1fr]">
           <div className="relative min-h-[300px] bg-[#DCE9E3]">
             <img
               src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900"
-              alt="Portrait representing Zara"
+              alt="Portrait representing Margaret"
               className="absolute inset-0 w-full h-full object-cover"
             />
 
@@ -232,11 +232,11 @@ const startNewSession = () => {
               </span>
 
               <h3 className="text-3xl font-bold mt-3">
-                Zara Wilson
+                Margaret Wilson
               </h3>
 
               <p className="text-sm text-white/80">
-                16 years old
+                82 years old
               </p>
             </div>
           </div>
@@ -250,11 +250,11 @@ const startNewSession = () => {
             </div>
 
             <h3 className="text-2xl font-bold mb-3">
-              Meet Zara
+              Meet Margaret
             </h3>
 
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              Zara is an 16-year-old resident who experiences
+              Margaret is an 82-year-old resident who experiences
               mild memory loss. Today, she is reluctant to have a
               shower and may feel uncomfortable or anxious about it.
             </p>
@@ -340,7 +340,7 @@ const startNewSession = () => {
             </h4>
 
             <p className="text-sm text-gray-600 leading-relaxed">
-              Speak naturally, listen carefully and give Zara
+              Speak naturally, listen carefully and give Margaret
               time to express herself. Remember that she has the
               right to refuse a shower. Your goal is to understand
               her, not to force an outcome.
@@ -356,7 +356,7 @@ const renderFeedback = () => {
   if (feedbackLoading) {
     return (
       <section className="bg-white rounded-3xl border border-gray-200 p-10 text-center max-w-2xl mx-auto mt-12">
-        <div className="w-16 h-16 bg-[#E8F3F0] rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <div className="w-82 h-82 bg-[#E8F3F0] rounded-2xl flex items-center justify-center mx-auto mb-5">
           <Activity size={30} className="text-[#176B62] animate-pulse" />
         </div>
 
@@ -365,7 +365,7 @@ const renderFeedback = () => {
         </h2>
 
         <p className="text-gray-500 text-sm leading-relaxed">
-          Gemini is reviewing your communication with Zara.
+          Gemini is reviewing your communication with Margaret.
           Please wait while your personalised feedback is generated.
         </p>
 
@@ -386,7 +386,7 @@ const renderFeedback = () => {
         </h2>
 
         <p className="text-gray-500 text-sm leading-relaxed mb-6">
-          Complete a conversation with Zara to receive
+          Complete a conversation with Margaret to receive
           AI-generated communication feedback.
         </p>
 
@@ -427,7 +427,7 @@ const renderFeedback = () => {
         </h2>
 
         <p className="text-gray-500 mt-2 text-sm">
-          Gemini has reviewed your conversation with Zara.
+          Gemini has reviewed your conversation with Margaret.
         </p>
       </section>
 
@@ -625,7 +625,7 @@ const renderFeedback = () => {
 
             <p className="text-sm text-gray-600 leading-relaxed">
               {sessionFeedback.importantReminder ||
-                "Respect Zara's choices, privacy, comfort and right to refuse personal care."}
+                "Respect Margaret's choices, privacy, comfort and right to refuse personal care."}
             </p>
           </div>
         </div>
@@ -709,7 +709,7 @@ const renderFeedback = () => {
             </h3>
 
             <p className="text-sm text-gray-600 leading-relaxed">
-              Zara has the right to make decisions about her
+              Margaret has the right to make decisions about her
               personal care. The aim is not to complete a shower
               at any cost. The aim is to understand her needs,
               maintain dignity and respect her choices.
@@ -722,7 +722,7 @@ const renderFeedback = () => {
         onClick={startNewSession}
         className="mt-7 bg-[#176B62] hover:bg-[#12574F] text-white px-6 py-3 rounded-xl inline-flex items-center gap-2 text-sm font-semibold transition"
       >
-        Practise with Zara
+        Practise with Margaret
         <ArrowRight size={17} />
       </button>
     </div>

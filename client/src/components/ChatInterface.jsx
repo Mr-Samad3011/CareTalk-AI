@@ -18,7 +18,7 @@ export default function ChatInterface({ onBack, onEndSession }) {
   const [messages, setMessages] = useState([
     {
       role: "model",
-      text: "Oh, hello dear. I'm Zara. It's nice to meet you.",
+      text: "Oh, hello dear. I'm Margaret. It's nice to meet you.",
     },
   ]);
 
@@ -64,9 +64,9 @@ export default function ChatInterface({ onBack, onEndSession }) {
     }
   }, [paused]);
 
-  // Zara's voice
+  // Margaret's voice
  
-// Zara's voice
+// Margaret's voice
 const speakMessage = async (text) => {
   if (!("speechSynthesis" in window)) {
     setVoiceError("Speech is not supported in this browser.");
@@ -141,12 +141,12 @@ const speakMessage = async (text) => {
 
   } catch (error) {
     console.error("Voice error:", error);
-    setVoiceError("Unable to play Zara's voice.");
+    setVoiceError("Unable to play Margaret's voice.");
   }
 };
 
 
-  // Stop Zara's voice
+  // Stop Margaret's voice
   const stopSpeaking = () => {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -280,7 +280,7 @@ const speakMessage = async (text) => {
     };
 
     recognitionRef.current = recognition;
-// Stop Zara's voice before starting microphone
+// Stop Margaret's voice before starting microphone
 stopSpeaking();
     try {
       recognition.start();
@@ -366,11 +366,11 @@ stopSpeaking();
 
           <div>
             <h2 className="font-semibold text-gray-800">
-              Zara Wilson
+              Margaret Wilson
             </h2>
 
             <p className="text-xs text-green-600">
-              16 years old · AI Simulation
+              82 years old · AI Simulation
             </p>
           </div>
 
@@ -449,7 +449,7 @@ stopSpeaking();
                     onClick={() => speakMessage(message.text)}
                     disabled={paused}
                     className="mt-3 text-gray-500 hover:text-[#176B62] disabled:opacity-40"
-                    title="Listen to Zara"
+                    title="Listen to Margaret"
                   >
                     <Volume2 size={17} />
                   </button>
@@ -470,7 +470,7 @@ stopSpeaking();
           {loading && (
             <div className="flex items-center gap-2 text-sm text-gray-400 animate-pulse">
               <span className="w-2 h-2 bg-[#176B62] rounded-full" />
-              Zara is thinking...
+              Margaret is thinking...
             </div>
           )}
 
@@ -519,7 +519,7 @@ stopSpeaking();
             title={
               listening
                 ? "Stop listening"
-                : "Speak to Zara"
+                : "Speak to Margaret"
             }
             className={`px-3 sm:px-4 rounded-xl transition disabled:opacity-50 ${
               listening
@@ -541,7 +541,7 @@ stopSpeaking();
             placeholder={
               paused
                 ? "Simulation paused"
-                : "Type or speak to Zara..."
+                : "Type or speak to Margaret..."
             }
             className="flex-1 min-w-0 border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#176B62] disabled:bg-gray-100"
           />
@@ -560,7 +560,7 @@ stopSpeaking();
       </div>
 
       <p className="text-xs text-gray-400 text-center mt-4">
-        Educational simulation · Respect Zara's choices and dignity.
+        Educational simulation · Respect Margaret's choices and dignity.
       </p>
 
       <p className="text-xs text-gray-400 text-center mt-2">
