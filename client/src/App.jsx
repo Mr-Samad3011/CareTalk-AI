@@ -926,7 +926,7 @@ const renderFeedback = () => {
           className="flex items-center gap-3 hover:text-[#176B62] transition"
         >
           <Mail size={18} className="text-[#176B62]" />
-          <span>YOUR_EMAIL@example.com</span>
+          <span>abdussamad.7562@gmail.com</span>
         </a>
 
         <a
