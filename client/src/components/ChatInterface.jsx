@@ -66,45 +66,83 @@ export default function ChatInterface({ onBack, onEndSession }) {
 
   // Zara's voice
  
-const speakMessage = (text) => {
+// Zara's voice
+const speakMessage = async (text) => {
   if (!("speechSynthesis" in window)) {
     setVoiceError("Speech is not supported in this browser.");
     return;
   }
 
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  synth.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  try {
+    // Wait for browser voices to load
+    let voices = synth.getVoices();
 
-  const voices = window.speechSynthesis.getVoices();
+    if (voices.length === 0) {
+      voices = await new Promise((resolve) => {
+        const timer = window.setTimeout(() => {
+          resolve(synth.getVoices());
+        }, 1500);
 
-  // Prefer Indian English female-sounding voices
-  const preferredVoice =
-    voices.find(
+        synth.addEventListener(
+          "voiceschanged",
+          () => {
+            window.clearTimeout(timer);
+            resolve(synth.getVoices());
+          },
+          { once: true }
+        );
+      });
+    }
+
+    // Female-sounding voice name patterns
+    const femalePattern =
+      /female|woman|zira|heera|samantha|karen|susan|hazel|aria|jenny|sonia|libby|natasha|veena|priya/i;
+
+    // First preference: Indian English female voice
+    const indianFemale = voices.find(
       (voice) =>
         voice.lang.toLowerCase() === "en-in" &&
-        /female|woman|zira|heera/i.test(voice.name)
-    ) ||
-    voices.find(
-      (voice) =>
-        voice.lang.toLowerCase() === "en-in"
-    ) ||
-    voices.find(
-      (voice) =>
-        voice.lang.toLowerCase().startsWith("en") &&
-        /female|woman|zira|heera/i.test(voice.name)
+        femalePattern.test(voice.name)
     );
 
-  if (preferredVoice) {
-    utterance.voice = preferredVoice;
+    // Second preference: Any English female voice
+    const englishFemale = voices.find(
+      (voice) =>
+        voice.lang.toLowerCase().startsWith("en") &&
+        femalePattern.test(voice.name)
+    );
+
+    const selectedVoice = indianFemale || englishFemale;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
+      utterance.lang = selectedVoice.lang;
+    } else {
+      utterance.lang = "en-IN";
+      console.warn(
+        "No identifiable female English voice found.",
+        voices.map((voice) => ({
+          name: voice.name,
+          lang: voice.lang,
+        }))
+      );
+    }
+
+    utterance.rate = 0.88;
+    utterance.pitch = 1.15;
+    utterance.volume = 1;
+
+    synth.speak(utterance);
+
+  } catch (error) {
+    console.error("Voice error:", error);
+    setVoiceError("Unable to play Zara's voice.");
   }
-
-  utterance.lang = preferredVoice?.lang || "en-IN";
-  utterance.rate = 0.88;
-  utterance.pitch = 1.15;
-  utterance.volume = 1;
-
-  window.speechSynthesis.speak(utterance);
 };
 
 
